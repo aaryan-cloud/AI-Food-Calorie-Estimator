@@ -1,0 +1,6 @@
+{
+    "use_depth": false,
+    "model_name": "EfficientNet-B0 + ANN",
+    "weight_scale": 100.0,
+    "confidence_threshold": 0.5
+}
