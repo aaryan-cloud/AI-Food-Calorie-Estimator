@@ -52,7 +52,7 @@ class FoodWeightANN(nn.Module):
 def load_models():
 
     yolo = YOLO(
-        str(BASE_DIR / "models/best.pt")
+        str(BASE_DIR / "best.pt")
     )
 
     weights = EfficientNet_B0_Weights.DEFAULT
@@ -67,7 +67,7 @@ def load_models():
     ann = FoodWeightANN().to(DEVICE)
 
     state = torch.load(
-        BASE_DIR / "models/weight_ann.pth",
+        BASE_DIR / "weight_ann.pth",
         map_location=DEVICE,
         weights_only=True
     )
@@ -84,7 +84,7 @@ def load_models():
     ann.eval()
 
     scaler = joblib.load(
-        BASE_DIR / "models/feature_scaler.pkl"
+        BASE_DIR / "feature_scaler.pkl"
     )
 
     return yolo, cnn, ann, scaler, preprocess
@@ -105,7 +105,7 @@ with st.spinner("Loading AI models..."):
 
 # Nutrition database
 nutrition_df = pd.read_csv(
-    BASE_DIR / "data/nutrition_database.csv"
+  BASE_DIR / "nutrition_database.csv"
 )
 
 nutrition_lookup = nutrition_df.set_index(
